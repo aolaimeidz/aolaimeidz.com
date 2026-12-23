@@ -1,0 +1,17 @@
+# Build inputs — contain the pre-replacement company details (the original
+# company name, domain and mailboxes) and are not part of the published site.
+# Keep local only.
+SPEC.txt
+tihuan.txt
+
+# Local development scaffolding (verification scripts, logs, deploy packages)
+_tools/
+_build/
+preview-server.mjs
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.pid

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="aol-mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a6bff"/>
+      <stop offset="0.48" stop-color="#39d9f0"/>
+      <stop offset="1" stop-color="#8b6bff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#aol-mark)"/>
+  <path d="M32 11.5 13.5 52.5h9.2l3.6-8.4h11.4l3.6 8.4h9.2L32 11.5Zm0 14.3 3.7 11.2h-7.4L32 25.8Z" fill="#ffffff"/>
+</svg>

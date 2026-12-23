@@ -1,0 +1,104 @@
+# ==========================================================================
+# Aolaimei Electronics Co., Limited — Apache configuration
+# Canonical host: https://aolaimeidz.com/
+# ==========================================================================
+
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+
+# --------------------------------------------------------------------------
+# Force HTTPS
+# --------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Skip if the request already arrived over TLS
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Canonical home page: /index.html -> /
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  # Canonical host: drop the default port from absolute URLs
+  RewriteCond %{HTTP_HOST} ^aolaimeidz\.com:80$ [NC]
+  RewriteRule ^(.*)$ https://aolaimeidz.com/$1 [R=301,L]
+
+  # Block access to build-time documents that must never be published.
+  # NOTE: app-ads.txt is deliberately NOT blocked — ad SDKs fetch it from the
+  # domain root, so it has to stay publicly readable.
+  RewriteRule ^(?:README|SPEC|tihuan)\.(?:txt|md)$ - [F,L]
+</IfModule>
+
+# --------------------------------------------------------------------------
+# Custom 404
+# --------------------------------------------------------------------------
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+  AddType image/svg+xml .svg
+  AddType application/xml .xml
+  AddType text/plain .txt
+</IfModule>
+
+# --------------------------------------------------------------------------
+# Compression
+# --------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+  AddOutputFilterByType DEFLATE application/javascript text/javascript
+  AddOutputFilterByType DEFLATE application/x-javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml text/css
+  AddOutputFilterByType BROTLI_COMPRESS application/javascript text/javascript
+  AddOutputFilterByType BROTLI_COMPRESS application/json image/svg+xml
+</IfModule>
+
+# --------------------------------------------------------------------------
+# Cache headers for static assets
+# --------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css                "access plus 1 year"
+  ExpiresByType application/javascript  "access plus 1 year"
+  ExpiresByType text/javascript         "access plus 1 year"
+  ExpiresByType image/png               "access plus 1 year"
+  ExpiresByType image/jpeg              "access plus 1 year"
+  ExpiresByType image/webp              "access plus 1 year"
+  ExpiresByType image/gif               "access plus 1 year"
+  ExpiresByType image/avif              "access plus 1 year"
+  ExpiresByType font/woff2              "access plus 1 year"
+  ExpiresByType image/svg+xml           "access plus 1 month"
+  ExpiresByType text/html               "access plus 1 hour"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|png|jpe?g|webp|gif|avif|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  <FilesMatch "\.svg$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+
+  # Security headers
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# --------------------------------------------------------------------------
+# MIME / charset hygiene
+# --------------------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddDefaultCharset "utf-8"
+</IfModule>

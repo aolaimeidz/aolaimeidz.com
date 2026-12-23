@@ -1,0 +1,5 @@
+# app-ads.txt -- IAB Ad Platform Registry for Aolaimei Electronics Co., Limited
+# Placeholder file. Real AdMob / Unity Ads / AppLovin publisher IDs must be
+# inserted below before launch, one registration per line:
+#   <network domain>,<publisher id>,<app id or *>,<placement id or *>
+# No ad network registrations are declared yet.
